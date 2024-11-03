@@ -1,0 +1,14 @@
+<p>login works!</p>
+<label>
+    Username
+    <input type="text" name="username" class="border" [(ngModel)]="username" />
+</label>
+<label>
+    Password
+    <input type="password" name="username" class="border" [(ngModel)]="password" />
+</label>
+<button (click)="onLogin()">Se connecter</button>
+<button (click)="onRegister()">Créer un compte</button>
+@if (error) {
+    <p class="text-red-500">{{error}}</p>
+}

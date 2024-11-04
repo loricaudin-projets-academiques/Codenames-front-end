@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {MatToolbar} from "@angular/material/toolbar";
 import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
+import {CodenamesApiService} from "../../services/codenames-api.service";
 
 @Component({
   selector: 'app-toolbar',
@@ -15,5 +16,8 @@ import {MatIconButton} from "@angular/material/button";
   styleUrl: './toolbar.component.scss'
 })
 export class ToolbarComponent {
+
+  constructor(private apiService: CodenamesApiService) { }
+
 
 }

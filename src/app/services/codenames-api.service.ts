@@ -16,12 +16,12 @@ export class CodenamesApiService {
       'Content-Type': 'application/json',
       'Accept': 'application/json'
     });
-  
+
     const body = {
       username: username,
       password: password
     };
-  
+
     return new Promise((resolve) => {
       this.http.post(`${this.apiUrl}/register/`, body, { headers }).subscribe({
         next: () => resolve({ success: true, message: 'Succès' }),
@@ -29,16 +29,16 @@ export class CodenamesApiService {
       });
     });
   }
-  
+
   login(username: string, password: string): Promise<{ success: boolean; message: string }> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/x-www-form-urlencoded'
     });
-  
+
     const body = new HttpParams()
       .set('username', username)
       .set('password', password);
-  
+
     return new Promise((resolve) => {
       this.http.post<LoginResponseModel>(`${this.apiUrl}/token`, body, { headers }).subscribe({
         next: (token) => {
@@ -52,6 +52,7 @@ export class CodenamesApiService {
       });
     });
   }
-  
+
+
 
 }

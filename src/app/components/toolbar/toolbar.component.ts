@@ -3,6 +3,7 @@ import {MatToolbar} from "@angular/material/toolbar";
 import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
 import {CodenamesApiService} from "../../services/codenames-api.service";
+import {TitleCasePipe} from "@angular/common";
 
 @Component({
   selector: 'app-toolbar',
@@ -10,14 +11,26 @@ import {CodenamesApiService} from "../../services/codenames-api.service";
   imports: [
     MatToolbar,
     MatIcon,
-    MatIconButton
+    MatIconButton,
+    TitleCasePipe
   ],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss'
 })
 export class ToolbarComponent {
 
+  protected currentUsername: string = ' ';
+
   constructor(private apiService: CodenamesApiService) { }
 
+  ngOnInit() {
+    this.getCurrentUser();
+  }
+
+  getCurrentUser() {
+    this.apiService.getCurrentUser().subscribe((response: any) => {
+      this.currentUsername = response.username;
+    })
+  }
 
 }

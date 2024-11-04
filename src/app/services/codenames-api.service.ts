@@ -1,6 +1,8 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { LoginResponseModel } from '../models/LoginResponseModel';
+import {Observable} from "rxjs";
+import {User} from "../models/user.type.interface";
 
 @Injectable({
   providedIn: 'root'
@@ -53,6 +55,14 @@ export class CodenamesApiService {
     });
   }
 
+  getCurrentUser(): Observable<User> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return this.http.get<User>(this.apiUrl + '/users/me/', { headers });
+  }
 
 
 }

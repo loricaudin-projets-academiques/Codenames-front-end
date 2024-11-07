@@ -24,13 +24,15 @@ export class ToolbarComponent {
   constructor(private apiService: CodenamesApiService) { }
 
   ngOnInit() {
-    this.getCurrentUser();
+    // this.getCurrentUser();
   }
 
-  getCurrentUser() {
-    this.apiService.getCurrentUser().subscribe((response: any) => {
-      this.currentUsername = response.username;
-    })
-  }
+
+  // TODO: fix window not defined when getCurrentUser() is called
+  // getCurrentUser() {
+  //   this.apiService.getCurrentUser().subscribe((response: any) => {
+  //     this.currentUsername = response.username;
+  //   })
+  // }
 
 }

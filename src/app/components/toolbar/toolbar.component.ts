@@ -4,6 +4,7 @@ import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
 import {CodenamesApiService} from "../../services/codenames-api.service";
 import {TitleCasePipe} from "@angular/common";
+import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
 
 @Component({
   selector: 'app-toolbar',
@@ -12,7 +13,10 @@ import {TitleCasePipe} from "@angular/common";
     MatToolbar,
     MatIcon,
     MatIconButton,
-    TitleCasePipe
+    TitleCasePipe,
+    MatMenuTrigger,
+    MatMenu,
+    MatMenuItem
   ],
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss'

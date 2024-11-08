@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { LoginResponseModel } from '../models/LoginResponseModel';
 import {Observable} from "rxjs";
 import {User} from "../models/user.type.interface";
+import { GameModel } from '../models/gameModel';
 
 @Injectable({
   providedIn: 'root'
@@ -64,5 +65,20 @@ export class CodenamesApiService {
     return this.http.get<User>(this.apiUrl + '/users/me/', { headers });
   }
 
+  getGameModel(): Promise<{ success: boolean; message: string, game_model: GameModel }>{
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
+  
+    return new Promise((resolve) => {
+      this.http.get<GameModel>(`${this.apiUrl}/new_model?title=test`, { headers })
+      .subscribe({
+        next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })  
+  }
+  
 
 }

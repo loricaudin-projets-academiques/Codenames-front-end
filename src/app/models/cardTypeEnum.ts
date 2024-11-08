@@ -1,0 +1,5 @@
+export enum CardTypeEnum{
+    KEYCARD = 'KEYCARD',
+    AGENTCARD = 'AGENTCARD',
+    ASSASSINGCARD = 'ASSASSINGCARD' 
+}

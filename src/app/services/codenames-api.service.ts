@@ -4,6 +4,9 @@ import { LoginResponseModel } from '../models/LoginResponseModel';
 import {Observable} from "rxjs";
 import {User} from "../models/user.type.interface";
 import { GameModel } from '../models/gameModel';
+import { GameModelReduced } from '../models/gameModelReduced';
+import { Card } from '../models/cardModel';
+import { Association } from '../models/associationModel';
 
 @Injectable({
   providedIn: 'root'
@@ -79,6 +82,50 @@ export class CodenamesApiService {
       });
     })  
   }
+
+  getGameModelReduced(id_gamemodel: number): Promise<{ success: boolean; message: string, game_model: GameModelReduced }>{
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
   
+    return new Promise((resolve) => {
+      this.http.get<GameModelReduced>(`${this.apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, { headers })
+      .subscribe({
+        next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })  
+  }
+
+  getCard(id_gamemodel: number, word: string): Promise<{success: boolean; message: string, card: Card}>{
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
+
+    return new Promise((resolve) => {
+      this.http.get<Card>(`${this.apiUrl}/card/${id_gamemodel}/${word}`, { headers })
+      .subscribe({
+        next: (card) => resolve({success: true, message: 'ok', card: card}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })  
+  }
+  
+  getAssociations(id_gamemodel: number): Promise<{success: boolean; message: string, associations: Array<Association>}>{
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
+
+    return new Promise((resolve) => {
+      this.http.get<Array<Association>>(`${this.apiUrl}/${id_gamemodel}/associations`, { headers })
+      .subscribe({
+        next: (associations) => resolve({success: true, message: 'ok', associations: associations}),
+        error: (error) => console.log('http error: ', error)
+      });
+    }) 
+  }
 
 }

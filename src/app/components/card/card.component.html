@@ -1,9 +1,9 @@
 <div class="border-4 rounded-md cursor-pointer" 
     [ngClass]="{
         'bg-yellow-100': selected === true, 
-        'border-yellow-400': card.type == 'AGENTCARD', 
-        'border-blue-50': card.type == 'KEYCARD',
-        'border-gray-900': card.type == 'ASSASSINGCARD'}"
-    (click)="selectCard()"> 
-    <p class="text-xl text-center">{{card.word}}</p> 
+        'border-yellow-400': isCardType('AGENTCARD'), 
+        'border-blue-50': isCardType('KEYCARD'),
+        'border-gray-900': isCardType('ASSASSINGCARD')}"
+    (click)="selectCard()">
+    <p class="text-xl text-center">{{card.word}}</p>
 </div>

@@ -1,6 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Card } from '../../models/cardModel';
+import { Word } from '../../models/wordModel';
 
 @Component({
   selector: 'app-card',
@@ -11,13 +12,13 @@ import { Card } from '../../models/cardModel';
 })
 export class CardComponent {
   selected: boolean = false
-  @Input({required:true}) card!: Card
+  @Input({required:true}) card!: Card | Word
   
   @Output() select = new EventEmitter();
   @Output() deselect = new EventEmitter()
 
   selectCard(){
-    if(this.card.type == 'AGENTCARD')
+    if((this.card as any).type && (this.card as any).type == 'AGENTCARD') {
       this.selected = !this.selected
       if(this.selected){
         this.select.emit()
@@ -25,5 +26,12 @@ export class CardComponent {
       else{
         this.deselect.emit()
       }
+    } else if (!(this.card as any).type) {
+      this.select.emit()
+    }
+  }
+
+  isCardType(type: string): boolean {
+    return 'type' in this.card && this.card.type === type;
   }
 }

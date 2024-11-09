@@ -1,4 +1,4 @@
 export interface Association{
+    id_gamemodel: number
     key_word: string
-    nb_word: number
 }

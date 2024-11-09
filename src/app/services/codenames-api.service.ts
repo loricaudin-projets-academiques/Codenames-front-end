@@ -4,6 +4,9 @@ import { LoginResponseModel } from '../models/LoginResponseModel';
 import {Observable} from "rxjs";
 import {User} from "../models/user.type.interface";
 import { GameModel } from '../models/gameModel';
+import { Card } from '../models/cardModel';
+import { Association } from '../models/associationModel';
+import { AssociationResponse } from '../models/associationrResponseModel';
 
 @Injectable({
   providedIn: 'root'
@@ -79,6 +82,36 @@ export class CodenamesApiService {
       });
     })  
   }
-  
+
+  postAssociation(key_word: string, cards: Card[], id_gamemodel: number): Promise<{ success: boolean; message: string, id_association: number }>{
+    const association = {
+      association: {
+        id_gamemodel,
+        key_word
+      },
+      cards
+    }
+    return new Promise((resolve) => {
+      this.http.post<AssociationResponse>(`${this.apiUrl}/association`, association)
+      .subscribe({
+        next: (association) => resolve({success: true, message: 'ok', id_association: association.id_association}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })  
+  } 
+
+  deleteAssociation(id_association: number): Promise<{ success: boolean; message: string}>{
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
+    return new Promise((resolve) => {
+      this.http.delete<AssociationResponse>(`${this.apiUrl}/association?id_association=${id_association}`, {headers})
+      .subscribe({
+        next: () => resolve({success: true, message: 'ok'}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })  
+  } 
 
 }

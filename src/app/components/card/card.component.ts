@@ -10,16 +10,15 @@ import { Card } from '../../models/cardModel';
   styleUrl: './card.component.scss'
 })
 export class CardComponent {
-  selected: boolean = false
+  @Input() selected: boolean = false
   @Input({required:true}) card!: Card
-  
+  @Input() disabled: boolean = false 
   @Output() select = new EventEmitter();
   @Output() deselect = new EventEmitter()
 
   selectCard(){
-    if(this.card.type == 'AGENTCARD')
-      this.selected = !this.selected
-      if(this.selected){
+    if(this.card.type == 'AGENTCARD' && this.disabled == false )
+      if(!this.selected){
         this.select.emit()
       } 
       else{

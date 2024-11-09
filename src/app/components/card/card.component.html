@@ -3,7 +3,8 @@
         'bg-yellow-100': selected === true, 
         'border-yellow-400': card.type == 'AGENTCARD', 
         'border-blue-50': card.type == 'KEYCARD',
-        'border-gray-900': card.type == 'ASSASSINGCARD'}"
+        'border-gray-900': card.type == 'ASSASSINGCARD',
+        'opacity-50': disabled == true}"
     (click)="selectCard()"> 
     <p class="text-xl text-center">{{card.word}}</p> 
 </div>

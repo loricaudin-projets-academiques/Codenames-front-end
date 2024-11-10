@@ -8,11 +8,12 @@ import { NgClass } from '@angular/common';
 import { CardComponent } from '../card/card.component';
 import { Association } from '../../models/associationModel';
 import { AssociationResponse } from '../../models/associationrResponseModel';
+import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'app-create-game',
   standalone: true,
-  imports: [FormsModule, NgClass, CardComponent],
+  imports: [MatButton, FormsModule, NgClass, CardComponent],
   templateUrl: './create-game.component.html',
   styleUrl: './create-game.component.scss'
 })
@@ -26,7 +27,9 @@ export class CreateGameComponent {
   error: string | null = null;
   key_word: string = ''
   id_gamemodel: number =-1
+  ajoutPartie: boolean = false
   erreur:string=''
+  errorFinish:string=''
 
   constructor(private route: ActivatedRoute, private router: Router, private http: HttpClient, private apiService: CodenamesApiService){}
   
@@ -68,14 +71,17 @@ export class CreateGameComponent {
         }
         this.key_word=''
         this.listCardsSelected = []
+        if(this.listCardAssociate.length == this.listCards.filter(card =>(card.type == "AGENTCARD")).length){
+          this.ajoutPartie = true
+        }
       }
       else{
         this.error = response.message
-      }  
+      }   
     }
     else{
       this.erreur = 'Assurer vous d\'avoir selectioné des cartes et donné un mot clé '
-    }
+    } 
   }
 
   async onDeleteAssociations(){
@@ -89,5 +95,25 @@ export class CreateGameComponent {
     }
     this.listCardAssociate=[]
     this.listCardsSelected=[]
+    this.ajoutPartie = false
+  }
+
+  async finishedCreateGame(){
+    if(this.title != null){
+      let response = await this.apiService.fishedGameModel(this.id_gamemodel, this.title)
+      if(response.success){
+        this.router.navigate([''])
+      }
+    }
+    else{
+      this.errorFinish = "Veuillez renseignez le titre avant de valider"
+    }
+  }
+
+  async exitCreateGame(){
+    let response = await this.apiService.deleteGameModel(this.id_gamemodel)
+    if(response.success){
+      this.router.navigate([''])
+    }
   }
 }

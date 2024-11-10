@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { LoginResponseModel } from '../models/LoginResponseModel';
-import {Observable} from "rxjs";
+import {identity, Observable} from "rxjs";
 import {User} from "../models/user.type.interface";
 import { GameModel } from '../models/gameModel';
 import { Card } from '../models/cardModel';
@@ -114,4 +114,33 @@ export class CodenamesApiService {
     })  
   } 
 
+  fishedGameModel(id_gamemodel: number, title: string): Promise<{ success: boolean; message: string}>{
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return new Promise((resolve) => {
+      this.http.put(`${this.apiUrl}/finished_gamemodel?id_gamemodel=${id_gamemodel}&title=${title}`, {headers})
+      .subscribe({
+        next: () => resolve({success: true, message: 'ok'}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })
+  }
+
+  deleteGameModel(id_gamemodel: number): Promise<{ success: boolean; message: string}>{
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return new Promise((resolve) => {
+      this.http.delete<GameModel>(`${this.apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, {headers})
+      .subscribe({
+        next: () => resolve({success: true, message: 'ok'}),
+        error: (error) => console.log('http error: ', error)
+      });
+    })
+  }
 }

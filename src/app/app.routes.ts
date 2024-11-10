@@ -10,4 +10,5 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path:'create-game', component: CreateGameComponent },
   { path:'game/:id', component: PlayGameComponent },
+  { path:'**', redirectTo:'/' }
 ];

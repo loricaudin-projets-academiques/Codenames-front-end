@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
 import {MatToolbar} from "@angular/material/toolbar";
 import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
 import {CodenamesApiService} from "../../services/codenames-api.service";
-import {TitleCasePipe} from "@angular/common";
+import {TitleCasePipe, isPlatformBrowser} from "@angular/common";
 import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
 
 @Component({
@@ -21,22 +21,26 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
   templateUrl: './toolbar.component.html',
   styleUrl: './toolbar.component.scss'
 })
-export class ToolbarComponent {
+export class ToolbarComponent implements AfterViewInit {
 
   protected currentUsername: string = ' ';
 
-  constructor(private apiService: CodenamesApiService) { }
+  constructor(
+    private apiService: CodenamesApiService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
-  ngOnInit() {
-    // this.getCurrentUser();
+  ngAfterViewInit() {
+    if(isPlatformBrowser(this.platformId)) {
+      this.getCurrentUser();
+    }
   }
 
 
-  // TODO: fix window not defined when getCurrentUser() is called
-  // getCurrentUser() {
-  //   this.apiService.getCurrentUser().subscribe((response: any) => {
-  //     this.currentUsername = response.username;
-  //   })
-  // }
+  getCurrentUser() {
+    this.apiService.getCurrentUser().subscribe((response: any) => {
+      this.currentUsername = response.username;
+    })
+  }
 
 }

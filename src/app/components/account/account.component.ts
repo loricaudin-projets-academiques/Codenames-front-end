@@ -5,10 +5,8 @@ import {MatLine} from "@angular/material/core";
 import {RouterLink, RouterLinkActive, RouterOutlet} from "@angular/router";
 import {MatDivider} from "@angular/material/divider";
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from "@angular/material/card";
-import {list} from "postcss";
 import {Router} from "@angular/router";
 import {AccountInfoComponent} from "./account-info/account-info.component";
-import {AccountHistoryComponent} from "./account-history/account-history.component";
 
 @Component({
   selector: 'app-account',
@@ -28,8 +26,7 @@ import {AccountHistoryComponent} from "./account-history/account-history.compone
     MatCardHeader,
     MatCardContent,
     RouterOutlet,
-    AccountInfoComponent,
-    AccountHistoryComponent
+    AccountInfoComponent
   ],
   templateUrl: './account.component.html',
   styleUrl: './account.component.scss'
@@ -39,10 +36,6 @@ export class AccountComponent {
     {
       title: 'Info',
       path: '/account/info',
-    },
-    {
-      title: 'Historique',
-      path: '/account/history',
     },
     {
       title: 'Statistiques',

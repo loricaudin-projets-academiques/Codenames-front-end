@@ -262,20 +262,4 @@ export class CodenamesApiService {
       })
     })
   }
-
-
-  getHistory(): Promise<{success: boolean, history: GameModelReduced[]}> {
-    const headers = new HttpHeaders({
-      'accept': 'application/json',
-      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
-    });
-
-    return new Promise((resolve) => {
-      this.http.get<GameModelReduced[]>(`${apiUrl}/history`, { headers })
-      .subscribe({
-        next: (history) => resolve({success: true, history}),
-        error: () => resolve({success: false, history: []})
-      })
-    })
-  }
 }

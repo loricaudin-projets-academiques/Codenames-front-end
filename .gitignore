@@ -24,3 +24,6 @@ pnpm-lock.yaml
 *.sln
 *.sw?
 .angular
+
+# Temp docx file
+~$README.docx

@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { LoginResponseModel } from '../models/LoginResponseModel';
 import { Observable} from "rxjs";
 import {User} from "../models/user.type.interface";
@@ -16,8 +16,9 @@ import { Statistics } from '../models/statistics';
 })
 export class CodenamesApiService {
   apiUrl = "http://127.0.0.1:8000";
+  connected = false;
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {
   }
 
   register(username: string, password: string): Promise<{ success: boolean; message: string }> {
@@ -52,6 +53,7 @@ export class CodenamesApiService {
       this.http.post<LoginResponseModel>(`${this.apiUrl}/token`, body, { headers }).subscribe({
         next: (token) => {
           window.localStorage.setItem('bearer', token.access_token);
+          this.connected = true;
           resolve({ success: true, message: 'Connexion réussie' });
         },
         error: (error) => {
@@ -60,6 +62,11 @@ export class CodenamesApiService {
         }
       });
     });
+  }
+
+  disconnect() {
+    window.localStorage.removeItem("bearer");
+    this.connected = false;
   }
 
   getCurrentUser(): Observable<User> {
@@ -140,8 +147,8 @@ export class CodenamesApiService {
     return new Promise((resolve) => {
       this.http.get<{username: string}>(`${this.apiUrl}/users/me`, {headers})
       .subscribe({
-        next: (user) => resolve({connected: true, username: user.username}),
-        error: () => resolve({connected: false, username: null})
+        next: (user) => {this.connected = true; resolve({connected: true, username: user.username})},
+        error: () => {this.connected = false; resolve({connected: false, username: null})}
       })
     })
   }

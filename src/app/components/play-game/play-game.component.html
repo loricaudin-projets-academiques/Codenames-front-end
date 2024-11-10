@@ -5,12 +5,15 @@
     @if (finished) {
         <app-game-finished [won]="won" [id_gamemodel]="id_gamemodel" />
     }
-    <div class="flex place-content-center gap-4">
-        <div class="h-64 grid grid-cols-5 gap-4">
-            @for (card of listCards; track $index) {
-                <app-card [card]="card" (select)="onClickCard(card)" [disabled]="finished" />
-            }
+    <div class="flex gap-5 place-content-center items-center">
+        <div class="flex gap-4">
+            <div class="h-64 grid grid-cols-5 gap-4">
+                @for (card of listCards; track $index) {
+                    <app-card [card]="card" (select)="onClickCard(card)" [disabled]="finished" />
+                }
+            </div>
         </div>
+        <p>Encore {{ 7 - foundWords }} mots à trouver</p>
     </div>
     @if(listAssociations.length>0) {
         <table class="w-fit text-center mx-auto">
@@ -28,4 +31,12 @@
             }
         </table>
     }
+
+    <div class="flex flex-col gap-2 mx-auto border p-5">
+        <p>Le but est de deviner les 7 mots jaunes parmis les 25 de la grille</p>
+        <p>Des indices apparaissent au fur et à mesure de la partie, avec le nombre de mots qu'ils concernent.</p>
+        <p>Pour choisir un mot, cliquez dessus. S'il apparaît en jaune alors c'est bon.</p>
+        <p>Quand il n'y a plus d'indices, la partie est perdue.</p>
+        <p class="text-red-500">Attention ! Un mot assassin se cache parmis les autres, si vous le sélectionnez la partie est perdue.</p>
+    </div>
 </div>

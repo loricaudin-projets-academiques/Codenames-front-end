@@ -32,4 +32,8 @@ export class HomeComponent {
       this.username = connexion.username;
     }
   }
+
+  get isConnected(): boolean {
+    return this.apiService.connected;
+  }
 }

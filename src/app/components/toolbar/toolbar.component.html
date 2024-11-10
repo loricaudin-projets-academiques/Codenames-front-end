@@ -1,33 +1,28 @@
 <mat-toolbar class="flex flex-row justify-between">
   <div class="flex flex-row gap-2.5 items-center">
-    <button mat-icon-button>
-      <mat-icon>menu</mat-icon>
-    </button>
-
     <button>
       <span routerLink="/">CodeNames</span>
     </button>
   </div>
 
-
-  <div>
-    <img src="">
-  </div>
-
   <div class="flex flex-row items-center gap-2.5">
-
     <button mat-icon-button [matMenuTriggerFor]="menu">
       <mat-icon>account_circle</mat-icon>
     </button>
-    <span>
-      {{ currentUsername | titlecase }}
-    </span>
-
+    @if (isConnected) {
+      <span>
+        {{ currentUsername | titlecase }}
+      </span>
+    }
   </div>
 
   <mat-menu #menu="matMenu">
-    <button routerLink="/account/info"  mat-menu-item>Compte</button>
-    <button mat-menu-item (click)="disconnect()">Déconnexion</button>
+    @if (isConnected) {
+      <button routerLink="/account/info"  mat-menu-item>Compte</button>
+      <button mat-menu-item (click)="disconnect()">Déconnexion</button>
+    } @else {
+      <button mat-menu-item routerLink="/login">Connexion / Inscription</button>
+    }
   </mat-menu>
 
 </mat-toolbar>

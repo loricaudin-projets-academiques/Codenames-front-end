@@ -9,21 +9,18 @@
 
 
       <div class="flex gap-2.5 flex-col w-full basis-2/3">
-        @if (connected) {
+        @if (isConnected) {
           <button  mat-flat-button>
             Jouer
           </button>
-          <a mat-flat-button routerLink="/create-game/">
+          <button mat-flat-button routerLink="/create-game/">
             Créer une partie
-          </a>
-          <button mat-flat-button>
-            Rejoindre une partie
           </button>
         } @else {
           <p class="text-center">Vous devez être connecté pour jouer ou créer une partie</p>
-          <a routerLink="/login" class="text-center p-2 bg-blue-200 rounded hover:opacity-70">
+          <button mat-flat-button routerLink="/login">
             Connexion / Inscription
-          </a>
+          </button>
         }
       </div>
     </div>

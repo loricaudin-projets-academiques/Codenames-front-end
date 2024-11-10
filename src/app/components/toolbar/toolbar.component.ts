@@ -1,11 +1,11 @@
-import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, AfterViewInit, Inject, PLATFORM_ID, Input } from '@angular/core';
 import {MatToolbar} from "@angular/material/toolbar";
 import {MatIcon} from "@angular/material/icon";
 import {MatIconButton} from "@angular/material/button";
 import {CodenamesApiService} from "../../services/codenames-api.service";
 import {TitleCasePipe, isPlatformBrowser} from "@angular/common";
 import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
-import {RouterLink} from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 
 @Component({
   selector: 'app-toolbar',
@@ -26,6 +26,7 @@ import {RouterLink} from "@angular/router";
 export class ToolbarComponent implements AfterViewInit {
 
   protected currentUsername: string = ' ';
+  connected = false
 
   constructor(
     private apiService: CodenamesApiService,
@@ -45,7 +46,10 @@ export class ToolbarComponent implements AfterViewInit {
   }
 
   disconnect() {
-    window.localStorage.removeItem("bearer")
+    this.apiService.disconnect();
   }
 
+  get isConnected(): boolean {
+    return this.apiService.connected;
+  }
 }

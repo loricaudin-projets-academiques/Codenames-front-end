@@ -1,1 +1,29 @@
-<p>account-statistique works!</p>
+<mat-card class="flex flex-col gap-2.5 mat-elevation-z0">
+    <mat-card-header>
+        <mat-card-title>
+            <h1>Vos statistiques</h1>
+        </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Nombre de parties jouées : </th>
+                    <td>{{statistics.nbGames}}</td>
+                </tr>
+                <tr>
+                    <th>Score moyen : </th>
+                    <td>{{statistics.avgScore}}</td>
+                </tr>
+                <tr>
+                    <th>Pourcentage de parties réussies : </th>
+                    <td>{{statistics.percentageSuccess}}%</td>
+                </tr>
+                <tr>
+                    <th>Nombre de coups moyens : </th>
+                    <td>{{statistics.avgNbRounds}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </mat-card-content>
+</mat-card>

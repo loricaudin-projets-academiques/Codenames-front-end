@@ -9,12 +9,13 @@ import { AssociationWithCards } from '../models/associationWithCardsModel';
 import { Card } from '../models/cardModel';
 import { Association } from '../models/associationModel';
 import { AssociationResponse } from '../models/associationrResponseModel';
+import { Statistics } from '../models/statistics';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CodenamesApiService {
-  apiUrl = "http://127.0.0.1:8000"
+  apiUrl = "http://127.0.0.1:8000";
 
   constructor(private http: HttpClient) {
   }
@@ -214,5 +215,14 @@ export class CodenamesApiService {
         error: (error) => console.log('http error: ', error)
       });
     })
+  }
+  
+  getStatistics(): Observable<Statistics> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return this.http.get<Statistics>(this.apiUrl + "/statistics", { headers });
   }
 }

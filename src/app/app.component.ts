@@ -15,6 +15,5 @@ export class AppComponent {
   title = 'codenames-front-end';
 
   constructor(codeNamesService: CodenamesApiService) {
-    codeNamesService.getStatistics();
   }
 }

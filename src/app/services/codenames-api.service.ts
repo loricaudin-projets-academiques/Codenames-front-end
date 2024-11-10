@@ -66,6 +66,11 @@ export class CodenamesApiService {
   }
 
   getStatistics(): Observable<Statistics> {
-    return this.http.get<Statistics>(this.apiUrl + "/statistics");
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return this.http.get<Statistics>(this.apiUrl + "/statistics", { headers });
   }
 }

@@ -83,7 +83,7 @@ export class CodenamesApiService {
       'accept': 'application/json',
       'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
     })
-  
+
     return new Promise((resolve) => {
       this.http.get<GameModel>(`${this.apiUrl}/new_model?title=test`, { headers })
       .subscribe({
@@ -98,14 +98,14 @@ export class CodenamesApiService {
       'accept': 'application/json',
       'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
     })
-  
+
     return new Promise((resolve) => {
       this.http.get<GameModelReduced>(`${this.apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, { headers })
       .subscribe({
         next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
         error: (error) => console.log('http error: ', error)
       });
-    })  
+    })
   }
 
   getCard(id_gamemodel: number, word: string): Promise<{success: boolean; message: string, card: Card}>{
@@ -120,9 +120,9 @@ export class CodenamesApiService {
         next: (card) => resolve({success: true, message: 'ok', card: card}),
         error: (error) => console.log('http error: ', error)
       });
-    })  
+    })
   }
-  
+
   getAssociations(id_gamemodel: number): Promise<{success: boolean; message: string, associations: Array<Association>}>{
     const headers = new HttpHeaders({
       'accept': 'application/json',
@@ -135,7 +135,7 @@ export class CodenamesApiService {
         next: (associations) => resolve({success: true, message: 'ok', associations: associations}),
         error: (error) => console.log('http error: ', error)
       });
-    }) 
+    })
   }
 
   getConnexion(): Promise<{connected: boolean, username:string|null}> {
@@ -177,8 +177,8 @@ export class CodenamesApiService {
         next: (association) => resolve({success: true, message: 'ok', id_association: association.id_association}),
         error: (error) => console.log('http error: ', error)
       });
-    })  
-  } 
+    })
+  }
 
   deleteAssociation(id_association: number): Promise<{ success: boolean; message: string}>{
     const headers = new HttpHeaders({
@@ -191,8 +191,8 @@ export class CodenamesApiService {
         next: () => resolve({success: true, message: 'ok'}),
         error: (error) => console.log('http error: ', error)
       });
-    })  
-  } 
+    })
+  }
 
   fishedGameModel(id_gamemodel: number, title: string): Promise<{ success: boolean; message: string}>{
     const headers = new HttpHeaders({
@@ -223,7 +223,7 @@ export class CodenamesApiService {
       });
     })
   }
-  
+
   getStatistics(): Observable<Statistics> {
     const headers = new HttpHeaders({
       'accept': 'application/json',
@@ -244,6 +244,37 @@ export class CodenamesApiService {
       .subscribe({
         next: () => resolve({success: true}),
         error: () => resolve({success: false})
+      })
+    })
+  }
+
+  getGames(): Promise<{success: boolean, games: GameModelReduced[]}> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return new Promise((resolve) => {
+      this.http.get<GameModelReduced[]>(`${this.apiUrl}/games`, { headers })
+      .subscribe({
+        next: (games) => resolve({success: true, games}),
+        error: () => resolve({success: false, games: []})
+      })
+    })
+  }
+
+
+  getHistory(): Promise<{success: boolean, history: GameModelReduced[]}> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return new Promise((resolve) => {
+      this.http.get<GameModelReduced[]>(`${this.apiUrl}/history`, { headers })
+      .subscribe({
+        next: (history) => resolve({success: true, history}),
+        error: () => resolve({success: false, history: []})
       })
     })
   }

@@ -7,6 +7,7 @@ import { GameModel } from '../models/gameModel';
 import { GameModelReduced } from '../models/gameModelReduced';
 import { Card } from '../models/cardModel';
 import { Association } from '../models/associationModel';
+import { AssociationWithCards } from '../models/associationWithCardsModel';
 
 @Injectable({
   providedIn: 'root'
@@ -139,6 +140,16 @@ export class CodenamesApiService {
       .subscribe({
         next: (user) => resolve({connected: true, username: user.username}),
         error: () => resolve({connected: false, username: null})
+      })
+    })
+  }
+
+  getResumeAssociations(id_gamemodel: number): Promise<{success: boolean, associations: AssociationWithCards[]}> {
+    return new Promise((resolve) => {
+      this.http.get<AssociationWithCards[]>(`${this.apiUrl}/${id_gamemodel}/resume_associations`)
+      .subscribe({
+        next: associations => resolve({success: true, associations}),
+        error: () => resolve({success: false, associations: []})
       })
     })
   }

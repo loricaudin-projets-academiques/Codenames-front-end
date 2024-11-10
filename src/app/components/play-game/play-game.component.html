@@ -1,7 +1,10 @@
-<div class="flex flex-col gap-10">
+<div class="flex flex-col gap-10 mt-3">
     <div class="flex justify-center">
-        <h1>{{ title }}</h1>
+        <h1 class="text-3xl">{{ title }}</h1>
     </div>
+    @if (finished) {
+        <app-game-finished [won]="won" [id_gamemodel]="id_gamemodel" />
+    }
     <div class="flex place-content-center gap-4">
         <div class="h-64 grid grid-cols-5 gap-4">
             @for (card of listCards; track $index) {
@@ -10,6 +13,6 @@
         </div>
     </div>
     @if(listAssociations.length>0) {
-        <p>Indice : {{ listAssociations[currentAssociationIndex].key_word }} pour {{ listAssociations[currentAssociationIndex].count }} mots</p>
+        <p class="text-center">Indice : {{ listAssociations[currentAssociationIndex].key_word }} pour {{ listAssociations[currentAssociationIndex].count }} mots</p>
     }
 </div>

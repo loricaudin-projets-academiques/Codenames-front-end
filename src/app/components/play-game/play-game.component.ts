@@ -1,16 +1,18 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { CodenamesApiService } from '../../services/codenames-api.service';
 import { Card } from '../../models/cardModel';
 import { Word } from '../../models/wordModel';
 import { CardComponent } from '../card/card.component';
 import { Association } from '../../models/associationModel';
+import { GameFinishedComponent } from "../game-finished/game-finished.component";
+
+const NB_AGENTCARDS = 7;
 
 @Component({
   selector: 'app-play-game',
   standalone: true,
-  imports: [CardComponent],
+  imports: [CardComponent, GameFinishedComponent, GameFinishedComponent],
   templateUrl: './play-game.component.html',
   styleUrl: './play-game.component.scss'
 })
@@ -23,8 +25,11 @@ export class PlayGameComponent {
   id_gamemodel: number = -1
   listAssociations: Array<Association> = []
   currentAssociationIndex: number = 0
+  finished = false
+  won = false
+  foundWords = 0
   
-  constructor(private route: ActivatedRoute, private router: Router, private http: HttpClient, private apiService: CodenamesApiService){}
+  constructor(private route: ActivatedRoute, private apiService: CodenamesApiService){}
   
   async ngOnInit() {
     this.error = null;
@@ -48,6 +53,30 @@ export class PlayGameComponent {
     const completeCard = await this.apiService.getCard(this.id_gamemodel, clickedCard.word);
     const index = this.listCards.findIndex(card => card.word===clickedCard.word)
     this.listCards[index] = completeCard.card;
+    if(completeCard.card.type === "KEYCARD") {
+      if(this.currentAssociationIndex < this.listAssociations.length-1) {
+        this.currentAssociationIndex++;
+        this.nb_rounds++;
+        alert(`Mauvais choix, nouvel indice : ${this.listAssociations[this.currentAssociationIndex].key_word} pour ${this.listAssociations[this.currentAssociationIndex].count} mots`)
+      } else {
+        alert("Mauvais choix, partie perdue")
+        this.finishGame(false)
+      }
+    } else if(completeCard.card.type === "ASSASSINGCARD") {
+      alert("Mot assassin, partie perdue")
+      this.finishGame(false)
+    } else {
+      alert("Bien joué !")
+      this.foundWords++
+      if(this.foundWords === NB_AGENTCARDS) {
+        this.finishGame(true);
+      }
+    }
+  }
+
+  async finishGame(won: boolean) {
+    this.finished = true
+    this.won = won
   }
 
 }

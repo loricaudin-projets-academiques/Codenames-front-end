@@ -128,4 +128,19 @@ export class CodenamesApiService {
     }) 
   }
 
+  getConnexion(): Promise<{connected: boolean, username:string|null}> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    })
+
+    return new Promise((resolve) => {
+      this.http.get<{username: string}>(`${this.apiUrl}/users/me`, {headers})
+      .subscribe({
+        next: (user) => resolve({connected: true, username: user.username}),
+        error: () => resolve({connected: false, username: null})
+      })
+    })
+  }
+
 }

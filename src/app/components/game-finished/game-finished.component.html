@@ -10,7 +10,7 @@
         }
         <button mat-button (click)="goHome()">Retourner à l'accueil</button>
     </div>
-    @if (displayCorrection) {
+    @if (displayCorrection || won) {
         <div class="flex flex-wrap gap-5">
             @for (association of associationsCorrection; track $index) {
                 <div>

@@ -18,16 +18,19 @@ export class CardComponent {
   @Output() deselect = new EventEmitter()
 
   selectCard(){
-    if((this.card as any).type && (this.card as any).type == 'AGENTCARD') {
-      this.selected = !this.selected
-      if(this.selected){
+    if(!this.disabled) {
+      if((this.card as any).type && (this.card as any).type == 'AGENTCARD') {
+        this.selected = !this.selected
+        if(this.selected){
+          this.select.emit()
+        } 
+        else{
+          this.deselect.emit()
+        }
+      } else if (!(this.card as any).type) {
         this.select.emit()
-      } 
-      else{
-        this.deselect.emit()
       }
-    } else if (!(this.card as any).type) {
-      this.select.emit()
+      this.disabled = true
     }
   }
 

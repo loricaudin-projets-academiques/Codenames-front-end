@@ -8,11 +8,24 @@
     <div class="flex place-content-center gap-4">
         <div class="h-64 grid grid-cols-5 gap-4">
             @for (card of listCards; track $index) {
-                <app-card [card]="card" (select)="onClickCard(card)" />
+                <app-card [card]="card" (select)="onClickCard(card)" [disabled]="finished" />
             }
         </div>
     </div>
     @if(listAssociations.length>0) {
-        <p class="text-center">Indice : {{ listAssociations[currentAssociationIndex].key_word }} pour {{ listAssociations[currentAssociationIndex].count }} mots</p>
+        <table class="w-fit text-center mx-auto">
+            <tr>
+                <th class="border p-2">Indice</th>
+                <th class="border p-2">Nombre de mots</th>
+            </tr>
+            @for (associations of listAssociations; track $index) {
+                @if ($index <= currentAssociationIndex) {
+                    <tr>
+                        <td class="border p-2">{{ listAssociations[$index].key_word }}</td>
+                        <td class="border p-2">{{ listAssociations[$index].count }}</td>
+                    </tr>
+                }
+            }
+        </table>
     }
 </div>

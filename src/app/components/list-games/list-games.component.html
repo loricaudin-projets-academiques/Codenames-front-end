@@ -22,7 +22,7 @@
             } @else {
 
               @for (game of listGames; track $index) {
-                <button mat-list-item>
+                <button mat-list-item [routerLink]="['/game', game.id_gamemodel]">
                   {{ game.title }}
                 </button>
                 <mat-divider></mat-divider>

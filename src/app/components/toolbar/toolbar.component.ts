@@ -38,7 +38,6 @@ export class ToolbarComponent implements AfterViewInit {
     }
   }
 
-
   getCurrentUser() {
     this.apiService.getCurrentUser().subscribe((response: any) => {
       this.currentUsername = response.username;

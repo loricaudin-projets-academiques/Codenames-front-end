@@ -22,7 +22,7 @@ export class AccountStatistiqueComponent implements AfterViewInit, OnDestroy {
 
   statistics: Statistics = {
     nbGames: 0,
-    avgScore: 0,
+    score: 0,
     percentageSuccess: 0,
     avgNbRounds: 0
   };

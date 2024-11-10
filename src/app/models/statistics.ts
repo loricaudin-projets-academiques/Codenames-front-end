@@ -1,6 +1,6 @@
 export interface Statistics {
     nbGames: number,
-    avgScore: number,
+    score: number,
     percentageSuccess: number,
     avgNbRounds: number
 }

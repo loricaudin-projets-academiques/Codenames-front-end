@@ -1,19 +1,35 @@
-<div class="flex flex-col gap-10">
+<div class="flex flex-col gap-10 w-screen">
+    <p class="text-red-500 text-center">{{erreur}}</p>
     <div class="flex justify-center">
         <input class="text-center text-4xl border" type="text" [(ngModel)]="title" placeholder="titre de votre model"/>
     </div>
     <div class="flex place-content-center gap-4">
         <div class="h-64 grid grid-cols-5 gap-4">
             @for (card of listCards; track $index) {
-                <app-card [card]="card" (select)="onSelectCard(card)" (deselect)="onDeSelectCard(card)"/>
+                <app-card [card]="card" [disabled]="listCardAssociate.includes(card)" [selected]="listCardsSelected.includes(card)" (select)="onSelectCard(card)" (deselect)="onDeSelectCard(card)" />
             }
         </div>
-        <div class="place-content-center">
-            <div>
-                <input type="text" placeholder="mot clé" [(ngModel)]="key_word">
-                <button (click)="onAddAssociation()">ajouter</button>
+        <div class="pl-10">
+            <div class="flex justify-between mb-16">
+                <input class="border" type="text" placeholder="mot clé" [(ngModel)]="key_word">
+                <button class="pl-6" (click)="onAddAssociation()">ajouter</button>
             </div>
-            
+            @for (item of listAssociation; track $index) {
+                <div class="flex">
+                    <li class="pr-10">{{item.key_word}}</li>
+                </div>
+            } 
+            <button (click)="onDeleteAssociations()">recommenceer</button>
         </div>
+    </div>
+
+    <div class="flex-col justify-center">
+        <div class="flex justify-center">
+            <button mat-flat-button (click)="exitCreateGame()" >Quitter</button>
+            @if (ajoutPartie == true) {
+                <button mat-flat-button (click)="finishedCreateGame()" >Ajouter la partie</button>
+            }
+        </div>
+        <p class="text-red-500 text-center">{{errorFinish}}</p>
     </div>
 </div>

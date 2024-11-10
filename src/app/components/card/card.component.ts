@@ -11,9 +11,9 @@ import { Word } from '../../models/wordModel';
   styleUrl: './card.component.scss'
 })
 export class CardComponent {
-  selected: boolean = false
+  @Input() selected: boolean = false
   @Input({required:true}) card!: Card | Word
-  
+  @Input() disabled: boolean = false 
   @Output() select = new EventEmitter();
   @Output() deselect = new EventEmitter()
 

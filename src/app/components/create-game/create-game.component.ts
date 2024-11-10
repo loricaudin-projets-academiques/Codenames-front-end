@@ -6,7 +6,6 @@ import { CodenamesApiService } from '../../services/codenames-api.service';
 import { FormsModule } from '@angular/forms';
 import { NgClass } from '@angular/common';
 import { CardComponent } from '../card/card.component';
-import { Association } from '../../models/associationModel';
 import { AssociationResponse } from '../../models/associationrResponseModel';
 import { MatButton } from '@angular/material/button';
 
@@ -48,7 +47,6 @@ export class CreateGameComponent {
 
   onSelectCard(card: Card){
     this.listCardsSelected.push(card)
-    console.log(this.listCardsSelected.includes(card))
   }
 
   onDeSelectCard(card: Card){
@@ -80,12 +78,11 @@ export class CreateGameComponent {
       }   
     }
     else{
-      this.erreur = 'Assurer vous d\'avoir selectioné des cartes et donné un mot clé '
+      this.erreur = 'Assurer vous d\'avoir selectionné des cartes et donné un mot clé '
     } 
   }
 
   async onDeleteAssociations(){
-    console.log(this.listAssociation)
     for(let association of this.listAssociation ){
       let response = await this.apiService.deleteAssociation(association.id_association)
       if(response.success){
@@ -106,7 +103,7 @@ export class CreateGameComponent {
       }
     }
     else{
-      this.errorFinish = "Veuillez renseignez le titre avant de valider"
+      this.errorFinish = "Veuillez renseigner le titre avant de valider"
     }
   }
 

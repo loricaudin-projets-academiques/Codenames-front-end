@@ -83,7 +83,7 @@ export class CodenamesApiService {
         next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
         error: (error) => console.log('http error: ', error)
       });
-    })  
+    })
   }
 
   getGameModelReduced(id_gamemodel: number): Promise<{ success: boolean; message: string, game_model: GameModelReduced }>{
@@ -224,5 +224,20 @@ export class CodenamesApiService {
     });
 
     return this.http.get<Statistics>(this.apiUrl + "/statistics", { headers });
+  }
+
+  postFinishedGame(id_gamemodel: number, rounds: number, won: boolean): Promise<{success: boolean}> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return new Promise((resolve) => {
+      this.http.post(`${this.apiUrl}/game?id_gamemodel=${id_gamemodel}&rounds=${rounds}&won=${won}`, null, {headers})
+      .subscribe({
+        next: () => resolve({success: true}),
+        error: () => resolve({success: false})
+      })
+    })
   }
 }

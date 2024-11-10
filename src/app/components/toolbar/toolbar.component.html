@@ -27,7 +27,7 @@
 
   <mat-menu #menu="matMenu">
     <button routerLink="/account/info"  mat-menu-item>Compte</button>
-    <button mat-menu-item>Déconnexion</button>
+    <button mat-menu-item (click)="disconnect()">Déconnexion</button>
   </mat-menu>
 
 </mat-toolbar>

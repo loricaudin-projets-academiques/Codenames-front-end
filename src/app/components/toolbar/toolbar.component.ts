@@ -44,4 +44,8 @@ export class ToolbarComponent implements AfterViewInit {
     })
   }
 
+  disconnect() {
+    window.localStorage.removeItem("bearer")
+  }
+
 }

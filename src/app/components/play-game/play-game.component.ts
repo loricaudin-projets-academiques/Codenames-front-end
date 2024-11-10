@@ -75,6 +75,7 @@ export class PlayGameComponent {
   }
 
   async finishGame(won: boolean) {
+    await this.apiService.postFinishedGame(this.id_gamemodel, this.nb_rounds, won)
     this.finished = true
     this.won = won
   }

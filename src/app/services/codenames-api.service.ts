@@ -10,12 +10,12 @@ import { Card } from '../models/cardModel';
 import { Association } from '../models/associationModel';
 import { AssociationResponse } from '../models/associationrResponseModel';
 import { Statistics } from '../models/statistics';
+import { apiUrl } from './apiUrl';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CodenamesApiService {
-  apiUrl = "http://127.0.0.1:8000";
   connected = false;
 
   constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {
@@ -33,7 +33,7 @@ export class CodenamesApiService {
     };
 
     return new Promise((resolve) => {
-      this.http.post(`${this.apiUrl}/register/`, body, { headers }).subscribe({
+      this.http.post(`${apiUrl}/register/`, body, { headers }).subscribe({
         next: () => resolve({ success: true, message: 'Succès' }),
         error: (error) => resolve({ success: false, message: error.error.detail || 'Erreur inconnue' })
       });
@@ -50,7 +50,7 @@ export class CodenamesApiService {
       .set('password', password);
 
     return new Promise((resolve) => {
-      this.http.post<LoginResponseModel>(`${this.apiUrl}/token`, body, { headers }).subscribe({
+      this.http.post<LoginResponseModel>(`${apiUrl}/token`, body, { headers }).subscribe({
         next: (token) => {
           window.localStorage.setItem('bearer', token.access_token);
           this.connected = true;
@@ -75,7 +75,7 @@ export class CodenamesApiService {
       'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
     });
 
-    return this.http.get<User>(this.apiUrl + '/users/me/', { headers });
+    return this.http.get<User>(apiUrl + '/users/me/', { headers });
   }
 
   getGameModel(): Promise<{ success: boolean; message: string, game_model: GameModel }>{
@@ -85,7 +85,7 @@ export class CodenamesApiService {
     })
 
     return new Promise((resolve) => {
-      this.http.get<GameModel>(`${this.apiUrl}/new_model?title=test`, { headers })
+      this.http.get<GameModel>(`${apiUrl}/new_model?title=test`, { headers })
       .subscribe({
         next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
         error: (error) => console.log('http error: ', error)
@@ -100,7 +100,7 @@ export class CodenamesApiService {
     })
 
     return new Promise((resolve) => {
-      this.http.get<GameModelReduced>(`${this.apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, { headers })
+      this.http.get<GameModelReduced>(`${apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, { headers })
       .subscribe({
         next: (game_model) => resolve({success: true, message: 'ok', game_model: game_model}),
         error: (error) => console.log('http error: ', error)
@@ -115,7 +115,7 @@ export class CodenamesApiService {
     })
 
     return new Promise((resolve) => {
-      this.http.get<Card>(`${this.apiUrl}/card/${id_gamemodel}/${word}`, { headers })
+      this.http.get<Card>(`${apiUrl}/card/${id_gamemodel}/${word}`, { headers })
       .subscribe({
         next: (card) => resolve({success: true, message: 'ok', card: card}),
         error: (error) => console.log('http error: ', error)
@@ -130,7 +130,7 @@ export class CodenamesApiService {
     })
 
     return new Promise((resolve) => {
-      this.http.get<Array<Association>>(`${this.apiUrl}/${id_gamemodel}/associations`, { headers })
+      this.http.get<Array<Association>>(`${apiUrl}/${id_gamemodel}/associations`, { headers })
       .subscribe({
         next: (associations) => resolve({success: true, message: 'ok', associations: associations}),
         error: (error) => console.log('http error: ', error)
@@ -145,7 +145,7 @@ export class CodenamesApiService {
     })
 
     return new Promise((resolve) => {
-      this.http.get<{username: string}>(`${this.apiUrl}/users/me`, {headers})
+      this.http.get<{username: string}>(`${apiUrl}/users/me`, {headers})
       .subscribe({
         next: (user) => {this.connected = true; resolve({connected: true, username: user.username})},
         error: () => {this.connected = false; resolve({connected: false, username: null})}
@@ -155,7 +155,7 @@ export class CodenamesApiService {
 
   getResumeAssociations(id_gamemodel: number): Promise<{success: boolean, associations: AssociationWithCards[]}> {
     return new Promise((resolve) => {
-      this.http.get<AssociationWithCards[]>(`${this.apiUrl}/${id_gamemodel}/resume_associations`)
+      this.http.get<AssociationWithCards[]>(`${apiUrl}/${id_gamemodel}/resume_associations`)
       .subscribe({
         next: associations => resolve({success: true, associations}),
         error: () => resolve({success: false, associations: []})
@@ -172,7 +172,7 @@ export class CodenamesApiService {
       cards
     }
     return new Promise((resolve) => {
-      this.http.post<AssociationResponse>(`${this.apiUrl}/association`, association)
+      this.http.post<AssociationResponse>(`${apiUrl}/association`, association)
       .subscribe({
         next: (association) => resolve({success: true, message: 'ok', id_association: association.id_association}),
         error: (error) => console.log('http error: ', error)
@@ -186,7 +186,7 @@ export class CodenamesApiService {
       'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
     })
     return new Promise((resolve) => {
-      this.http.delete<AssociationResponse>(`${this.apiUrl}/association?id_association=${id_association}`, {headers})
+      this.http.delete<AssociationResponse>(`${apiUrl}/association?id_association=${id_association}`, {headers})
       .subscribe({
         next: () => resolve({success: true, message: 'ok'}),
         error: (error) => console.log('http error: ', error)
@@ -201,7 +201,7 @@ export class CodenamesApiService {
     });
 
     return new Promise((resolve) => {
-      this.http.put(`${this.apiUrl}/finished_gamemodel?id_gamemodel=${id_gamemodel}&title=${title}`, {headers})
+      this.http.put(`${apiUrl}/finished_gamemodel?id_gamemodel=${id_gamemodel}&title=${title}`, {headers})
       .subscribe({
         next: () => resolve({success: true, message: 'ok'}),
         error: (error) => console.log('http error: ', error)
@@ -216,7 +216,7 @@ export class CodenamesApiService {
     });
 
     return new Promise((resolve) => {
-      this.http.delete<GameModel>(`${this.apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, {headers})
+      this.http.delete<GameModel>(`${apiUrl}/gamemodel?id_gamemodel=${id_gamemodel}`, {headers})
       .subscribe({
         next: () => resolve({success: true, message: 'ok'}),
         error: (error) => console.log('http error: ', error)
@@ -230,7 +230,7 @@ export class CodenamesApiService {
       'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
     });
 
-    return this.http.get<Statistics>(this.apiUrl + "/statistics", { headers });
+    return this.http.get<Statistics>(apiUrl + "/statistics", { headers });
   }
 
   postFinishedGame(id_gamemodel: number, rounds: number, won: boolean): Promise<{success: boolean}> {
@@ -240,7 +240,7 @@ export class CodenamesApiService {
     });
 
     return new Promise((resolve) => {
-      this.http.post(`${this.apiUrl}/game?id_gamemodel=${id_gamemodel}&rounds=${rounds}&won=${won}`, null, {headers})
+      this.http.post(`${apiUrl}/game?id_gamemodel=${id_gamemodel}&rounds=${rounds}&won=${won}`, null, {headers})
       .subscribe({
         next: () => resolve({success: true}),
         error: () => resolve({success: false})
@@ -255,7 +255,7 @@ export class CodenamesApiService {
     });
 
     return new Promise((resolve) => {
-      this.http.get<GameModelReduced[]>(`${this.apiUrl}/games`, { headers })
+      this.http.get<GameModelReduced[]>(`${apiUrl}/games`, { headers })
       .subscribe({
         next: (games) => resolve({success: true, games}),
         error: () => resolve({success: false, games: []})
@@ -271,7 +271,7 @@ export class CodenamesApiService {
     });
 
     return new Promise((resolve) => {
-      this.http.get<GameModelReduced[]>(`${this.apiUrl}/history`, { headers })
+      this.http.get<GameModelReduced[]>(`${apiUrl}/history`, { headers })
       .subscribe({
         next: (history) => resolve({success: true, history}),
         error: () => resolve({success: false, history: []})

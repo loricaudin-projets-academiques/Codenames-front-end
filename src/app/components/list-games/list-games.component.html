@@ -1,0 +1,38 @@
+<section class="p-2.5">
+  <mat-card class="flex flex-col gap-2.5 mat-elevation-z0">
+    <mat-card-header>
+      <mat-card-title>
+        <h1>Liste des parties</h1>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+
+      @if (!listGames) {
+        <div class="flex h-dvh items-center justify-center">
+          <mat-spinner></mat-spinner>
+
+        </div>
+      } @else {
+
+          <mat-action-list>
+            @if (listGames.length === 0) {
+
+              <p>Il n'y a pas de jeu pour le moment</p>
+
+            } @else {
+
+              @for (game of listGames; track $index) {
+                <button mat-list-item>
+                  {{ game.title }}
+                </button>
+                <mat-divider></mat-divider>
+              }
+            }
+
+
+          </mat-action-list>
+      }
+    </mat-card-content>
+  </mat-card>
+
+</section>

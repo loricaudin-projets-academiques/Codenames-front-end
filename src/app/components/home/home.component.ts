@@ -25,6 +25,5 @@ export class HomeComponent {
     const connexion = await this.apiService.getConnexion();
     this.connected = connexion.connected
     this.username = connexion.username
-    console.log(connexion)
   }
 }

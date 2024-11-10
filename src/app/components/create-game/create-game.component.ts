@@ -48,7 +48,6 @@ export class CreateGameComponent {
 
   onSelectCard(card: Card){
     this.listCardsSelected.push(card)
-    console.log(this.listCardsSelected.includes(card))
   }
 
   onDeSelectCard(card: Card){
@@ -85,7 +84,6 @@ export class CreateGameComponent {
   }
 
   async onDeleteAssociations(){
-    console.log(this.listAssociation)
     for(let association of this.listAssociation ){
       let response = await this.apiService.deleteAssociation(association.id_association)
       if(response.success){

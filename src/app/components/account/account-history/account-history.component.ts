@@ -11,6 +11,7 @@ import {
   MatTable
 } from "@angular/material/table";
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from "@angular/material/card";
+import {CodenamesApiService} from "../../../services/codenames-api.service";
 
 
 @Component({
@@ -39,12 +40,24 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from "@angular/mat
 })
 export class AccountHistoryComponent {
 
-  protected gameHistory: any[] = [];
+  protected gameHistory: any[] | undefined = undefined;
 
   displayedColumns: string[] = ['date', 'nb_rounds', 'won', 'score' ];
-  dataSource = this.gameHistory;
 
-  constructor() {
+  constructor(private apiService: CodenamesApiService) {
+  }
+
+  ngOnInit() {
+    this.getHistory();
+  }
+
+  getHistory() {
+    this.apiService.getHistory().then((response) => {
+      this.gameHistory = response.history;
+
+      console.log(response)
+
+    });
   }
 
 

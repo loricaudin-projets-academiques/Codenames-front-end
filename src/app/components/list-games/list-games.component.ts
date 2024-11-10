@@ -41,9 +41,6 @@ export class ListGamesComponent {
 
   getGames() {
     this.apiService.getGames().then((response) => {
-
-      console.log(response);
-
       this.listGames = response.games.filter(game => game.title !== null);
     });
   }

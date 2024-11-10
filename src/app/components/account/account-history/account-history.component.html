@@ -1,1 +1,59 @@
-<p>account-history works!</p>
+<section>
+  <mat-card class="flex flex-col gap-2.5 mat-elevation-z0">
+    <mat-card-header>
+      <mat-card-title>
+        <h1>Historique des parties jouées</h1>
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+
+      @if (dataSource) {
+
+        @if (dataSource.length === 0) {
+          <div class="flex justify-center">
+            <p>Vous n'avez pas encore joué de partie</p>
+
+          </div>
+        } @else {
+
+          <table mat-table [dataSource]="dataSource" class="mat-elevation-z0">
+
+            <ng-container matColumnDef="date">
+              <th mat-header-cell *matHeaderCellDef> Date </th>
+              <td mat-cell *matCellDef="let element"> {{element.date}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="nb_rounds">
+              <th mat-header-cell *matHeaderCellDef> Nombre de tour </th>
+              <td mat-cell *matCellDef="let element"> {{element.nb_rounds}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="won">
+              <th mat-header-cell *matHeaderCellDef> Gagné </th>
+              <td mat-cell *matCellDef="let element"> {{element.won}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="score">
+              <th mat-header-cell *matHeaderCellDef> Score</th>
+              <td mat-cell *matCellDef="let element"> {{element.score}} </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+
+
+        }
+      } @else {
+        <div class="flex h-dvh items-center justify-center">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
+
+
+
+
+    </mat-card-content>
+  </mat-card>
+
+</section>

@@ -3,7 +3,10 @@
     <button mat-icon-button>
       <mat-icon>menu</mat-icon>
     </button>
-    <span>CodeNames</span>
+
+    <button>
+      <span routerLink="/">CodeNames</span>
+    </button>
   </div>
 
 
@@ -23,7 +26,7 @@
   </div>
 
   <mat-menu #menu="matMenu">
-    <button mat-menu-item>Compte</button>
+    <button routerLink="/account/info"  mat-menu-item>Compte</button>
     <button mat-menu-item>Déconnexion</button>
   </mat-menu>
 

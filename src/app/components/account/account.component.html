@@ -1,0 +1,22 @@
+<section class="flex flex-row h-dvh w-full p-5">
+
+  <div class="basis-1/4 p-2.5">
+    <mat-nav-list >
+      @for (link of listLink; track $index) {
+        <a class="mb-2.5" mat-list-item [activated]="verifyActive(link.path)" [routerLink]="link.path" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact: true}">
+          <h3 mat-line>{{link.title}}</h3>
+        </a>
+      }
+
+    </mat-nav-list>
+  </div>
+
+  <mat-divider vertical></mat-divider>
+
+  <div class="basis-3/4 p-2.5">
+    <router-outlet></router-outlet>
+  </div>
+
+
+</section>
+

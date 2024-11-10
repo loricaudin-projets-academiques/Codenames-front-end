@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CodenamesApiService } from '../../services/codenames-api.service';
 import {FormsModule} from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -14,13 +15,13 @@ export class LoginComponent {
   password: string = '';
   error: string | null = null;
 
-  constructor(private apiService: CodenamesApiService) { }
+  constructor(private apiService: CodenamesApiService, private router: Router) { }
 
   async onLogin() {
     this.error = null;
     const response = await this.apiService.login(this.username, this.password)
     if(response.success) {
-      return;
+      this.router.navigateByUrl("/")
     } else {
       this.error = response.message
     }

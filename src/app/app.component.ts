@@ -13,3 +13,4 @@ import {ToolbarComponent} from "./components/toolbar/toolbar.component";
 export class AppComponent {
   title = 'codenames-front-end';
 }
+3

@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
-import {HomeComponent} from "./components/home/home.component";
+import { HomeComponent } from "./components/home/home.component";
 import { LoginComponent } from './components/login/login.component';
+import { CreateGameComponent } from './components/create-game/create-game.component';
+import { PlayGameComponent } from './components/play-game/play-game.component';
 import {AccountComponent} from "./components/account/account.component";
-
 
 export const routes: Routes = [
   {
@@ -17,5 +18,17 @@ export const routes: Routes = [
     path: 'account',
     component: AccountComponent,
     loadChildren: () => import('./components/account/account.module').then(m => m.AccountModule)
+  },
+  {
+    path:'create-game',
+    component: CreateGameComponent
+  },
+  {
+    path:'game/:id',
+    component: PlayGameComponent
+  },
+  { 
+    path:'**',
+    redirectTo:'/'
   }
 ];

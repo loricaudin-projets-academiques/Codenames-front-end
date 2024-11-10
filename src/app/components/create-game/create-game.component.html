@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-10 w-screen">
     <p class="text-red-500 text-center">{{erreur}}</p>
     <div class="flex justify-center">
-        <input class="text-center text-4xl border" type="text" [(ngModel)]="title" placeholder="titre de votre model"/>
+        <input class="text-center text-4xl border p-1" type="text" [(ngModel)]="title" placeholder="Titre de votre modèle"/>
     </div>
     <div class="flex place-content-center gap-4">
         <div class="h-64 grid grid-cols-5 gap-4">
@@ -10,16 +10,16 @@
             }
         </div>
         <div class="pl-10">
-            <div class="flex justify-between mb-16">
-                <input class="border" type="text" placeholder="mot clé" [(ngModel)]="key_word">
-                <button class="pl-6" (click)="onAddAssociation()">ajouter</button>
-            </div>
+            <form class="flex justify-between mb-16" (submit)="onAddAssociation()">
+                <input class="border" type="text" name="keyword" placeholder="Mot clé" [(ngModel)]="key_word">
+                <button class="p-2 border text-center" type="submit">Ajouter</button>
+            </form>
             @for (item of listAssociation; track $index) {
                 <div class="flex">
                     <li class="pr-10">{{item.key_word}}</li>
                 </div>
             } 
-            <button (click)="onDeleteAssociations()">recommenceer</button>
+            <button (click)="onDeleteAssociations()">Recommencer</button>
         </div>
     </div>
 

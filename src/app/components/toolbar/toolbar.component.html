@@ -3,18 +3,31 @@
     <button mat-icon-button>
       <mat-icon>menu</mat-icon>
     </button>
-    <span>CodeNames</span>
-  </div>
 
-  <div class="flex flex-row gap-2.5">
-    <span class="example-spacer"></span>
-    <button mat-icon-button >
-      <mat-icon>favorite</mat-icon>
-    </button>
-    <button mat-icon-button>
-      <mat-icon>share</mat-icon>
+    <button>
+      <span routerLink="/">CodeNames</span>
     </button>
   </div>
 
+
+  <div>
+    <img src="">
+  </div>
+
+  <div class="flex flex-row items-center gap-2.5">
+
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <span>
+      {{ currentUsername | titlecase }}
+    </span>
+
+  </div>
+
+  <mat-menu #menu="matMenu">
+    <button routerLink="/account/info"  mat-menu-item>Compte</button>
+    <button mat-menu-item>Déconnexion</button>
+  </mat-menu>
 
 </mat-toolbar>

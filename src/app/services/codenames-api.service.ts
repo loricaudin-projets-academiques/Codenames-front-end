@@ -1,38 +1,71 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Game } from '../models/game';
+import { LoginResponseModel } from '../models/LoginResponseModel';
+import {Observable} from "rxjs";
+import {User} from "../models/user.type.interface";
+import { Statistics } from '../models/statistics';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CodenamesApiService {
-
-  private apiUrl = "http://127.0.0.1:8000";
-  private listGames: Game[] = [];
+  apiUrl = "http://127.0.0.1:8000"
 
   constructor(private http: HttpClient) {
-    this.http.get<Game[]>(this.apiUrl + "/statistics").subscribe({
-      next: (statistics) => {
-        this.listGames = statistics;
-      },
-      error: (error: Error) => {
-        console.log("Erreur de récupération des statistiques : " + error.message);
-      }
-    })
   }
 
-  getStatistics(): Game[] {
-    return this.listGames;
-  }
-
-  sendGameStatistics(game: Game): void {
-    this.http.post<Game[]>(this.apiUrl + "/statistics/add", game).subscribe({
-      error: (error: Error) => {
-        console.log("Erreur d'enregistrement de la partie' : " + error.message);
-      },
-      complete: () => {
-        console.log("Partie enregistrée");
-      }
+  register(username: string, password: string): Promise<{ success: boolean; message: string }> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
     });
+
+    const body = {
+      username: username,
+      password: password
+    };
+
+    return new Promise((resolve) => {
+      this.http.post(`${this.apiUrl}/register/`, body, { headers }).subscribe({
+        next: () => resolve({ success: true, message: 'Succès' }),
+        error: (error) => resolve({ success: false, message: error.error.detail || 'Erreur inconnue' })
+      });
+    });
+  }
+
+  login(username: string, password: string): Promise<{ success: boolean; message: string }> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded'
+    });
+
+    const body = new HttpParams()
+      .set('username', username)
+      .set('password', password);
+
+    return new Promise((resolve) => {
+      this.http.post<LoginResponseModel>(`${this.apiUrl}/token`, body, { headers }).subscribe({
+        next: (token) => {
+          window.localStorage.setItem('bearer', token.access_token);
+          resolve({ success: true, message: 'Connexion réussie' });
+        },
+        error: (error) => {
+          const message = error.error?.detail || 'Erreur de connexion';
+          resolve({ success: false, message });
+        }
+      });
+    });
+  }
+
+  getCurrentUser(): Observable<User> {
+    const headers = new HttpHeaders({
+      'accept': 'application/json',
+      'Authorization': `Bearer ${window.localStorage.getItem("bearer")}`
+    });
+
+    return this.http.get<User>(this.apiUrl + '/users/me/', { headers });
+  }
+
+  getStatistics(): Observable<Statistics> {
+    return this.http.get<Statistics>(this.apiUrl + "/statistics");
   }
 }

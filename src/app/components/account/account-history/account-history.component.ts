@@ -55,8 +55,6 @@ export class AccountHistoryComponent {
     this.apiService.getHistory().then((response) => {
       this.gameHistory = response.history;
 
-      console.log(response)
-
     });
   }
 

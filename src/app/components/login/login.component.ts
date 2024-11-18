@@ -29,11 +29,15 @@ export class LoginComponent {
 
   async onRegister() {
     this.error = null;
-    const response = await this.apiService.register(this.username, this.password)
-    if(response.success) {
-      this.onLogin()
+    if(this.username==='' || this.password==='') {
+      this.error = "Veuillez renseigner un nom d'utilisateur et un mot de passe"
     } else {
-      this.error = response.message
+      const response = await this.apiService.register(this.username, this.password)
+      if(response.success) {
+        this.onLogin()
+      } else {
+        this.error = response.message
+      }
     }
   }
 }

@@ -21,10 +21,10 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/m
 export class AccountStatistiqueComponent implements AfterViewInit, OnDestroy {
 
   statistics: Statistics = {
-    nbGames: 0,
+    nb_games: 0,
     score: 0,
-    percentageSuccess: 0,
-    avgNbRounds: 0
+    percentage_success: 0,
+    avg_nb_rounds: 0
   };
   listeSouscriptions: Subscription[] = [];
   
